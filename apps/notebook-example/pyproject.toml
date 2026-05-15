@@ -1,0 +1,23 @@
+[project]
+name = "notebook-example"
+version = "0.0.0"
+description = "Example Jupyter notebook environment"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "jupyterlab>=4.3.0",
+  "ipykernel>=6.29.0",
+  "matplotlib>=3.9.0",
+  "numpy>=2.1.0",
+  "pandas>=2.2.0",
+  "data-science-example",
+]
+
+[tool.uv.sources]
+data-science-example = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notebook_example"]
